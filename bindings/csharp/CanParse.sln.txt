@@ -1,0 +1,5 @@
+Create the solution with:
+  dotnet new sln -n CanParse
+  dotnet sln add CanParse.Net/CanParse.Net.csproj
+  dotnet sln add CanParse.Bench/CanParse.Bench.csproj
+  dotnet sln add CanParse.Tests/CanParse.Tests.csproj

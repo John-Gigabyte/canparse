@@ -1,0 +1,51 @@
+name: ci
+
+on: [push, pull_request]
+
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --config Release
+      - name: Test
+        run: ctest --test-dir build --output-on-failure -C Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libcanparse-${{ matrix.os }}
+          path: |
+            build/**/libcanparse.*
+            build/**/canparse.dll
+
+  python:
+    needs: native
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build
+      - run: pip install -e "bindings/python[test]"
+      - run: pytest bindings/python/tests -q
+        env:
+          CANPARSE_LIBRARY: ${{ github.workspace }}/build/libcanparse.so
+
+  dotnet:
+    needs: native
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '8.0.x' }
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build
+      - run: dotnet build bindings/csharp/CanParse.Net/CanParse.Net.csproj -c Release
+      - run: dotnet test bindings/csharp/CanParse.Tests/CanParse.Tests.csproj -c Release
+        env:
+          CANPARSE_LIBRARY: ${{ github.workspace }}/build/libcanparse.so

@@ -1,0 +1,31 @@
+# CI -- YOUR IMPLEMENTATION GOES HERE (step 24).
+# Reference: solutions/ci.yml
+#
+# TODO(step 24): three jobs.
+#
+#   native:  matrix over [ubuntu-latest, windows-latest, macos-latest].
+#            cmake configure -> build -> ctest --output-on-failure.
+#            Upload the built library as an artifact.
+#            Set fail-fast: false so one platform failing does not hide the
+#            others -- you want to see all three failure modes at once.
+#
+#   python:  needs: native. Build the library, pip install -e the binding
+#            with its [test] extra, run pytest with CANPARSE_LIBRARY pointed
+#            at the built .so.
+#
+#   dotnet:  needs: native. Same shape, dotnet test.
+#
+# Expect Windows to break first. It usually does, and the reason is usually
+# the __declspec(dllexport) / visibility split from step 13 -- the .dll builds
+# fine and exports nothing. Fixing that is worth more than avoiding it.
+#
+# Checkpoint: three green checkmarks.
+
+name: ci
+on: [push, pull_request]
+
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "TODO(step 24): implement the real workflow"

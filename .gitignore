@@ -1,0 +1,44 @@
+# Build output (CMake / native)
+build/
+build-*/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+*.so
+*.so.*
+*.dylib
+*.dll
+*.a
+*.lib
+*.exp
+*.pdb
+*.o
+*.obj
+compile_commands.json
+
+# Python (bindings/python)
+__pycache__/
+*.pyc
+*.egg-info/
+.eggs/
+.pytest_cache/
+.venv/
+venv/
+dist/
+wheelhouse/
+*.whl
+
+# .NET / C# (bindings/csharp)
+bin/
+obj/
+BenchmarkDotNet.Artifacts/
+*.user
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
